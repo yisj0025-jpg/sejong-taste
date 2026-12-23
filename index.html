@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F4D3C">
+<title>세종맛집</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--pine:#0F4D3C;--leaf:#DCEBDF;--mist:#F1F6F2;--ink:#14261F;--sub:#52665C;--line:#CBDACF;--peach:#FFB3B8;--peach-deep:#B4283F;--river:#9FD3E6;--paper:#fff}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--mist);color:var(--ink);font:16px/1.55 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--peach-deep);outline-offset:2px}
+[hidden]{display:none!important}
+.top{background:var(--pine);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 20px 20px}
+.top-in{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center}
+h1{font-size:30px;font-weight:850;letter-spacing:-.04em;line-height:1.1;margin:0;white-space:nowrap}
+.search{flex:1 1 280px}
+.search input{width:100%;height:48px;border:0;border-radius:8px;background:#fff;padding:0 16px;color:var(--ink)}
+.search input::placeholder{color:#64776D}
+.wrap{max-width:1120px;margin:auto;padding:20px;display:grid;gap:24px}
+@media(min-width:900px){.wrap{grid-template-columns:380px 1fr;gap:40px;padding-top:32px}.side{position:sticky;top:24px;align-self:start}}
+h2{font-size:18px;font-weight:750;letter-spacing:-.02em;margin:0}
+.side-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;min-height:32px}
+.link{background:none;border:0;padding:4px 0;color:var(--pine);text-decoration:underline;text-underline-offset:3px;font-size:15px}
+/* 지역 지도 */
+.map{display:grid;grid-template-columns:1fr 1fr 1fr .8fr .8fr 1fr;grid-template-rows:62px repeat(3,56px) 16px 56px 52px;gap:4px}
+.map button{border:0;background:var(--leaf);padding:2px;font-size:14px;line-height:1.25;font-weight:600;border-radius:3px;min-width:0}
+.map button b{display:block;font-size:13px;font-weight:500;color:var(--sub)}
+.map .city{background:#B9DBC3}
+.map button:hover{background:#A3CDB0}
+.map button[aria-pressed=true]{background:var(--pine);color:#fff}
+.map button[aria-pressed=true] b{color:#fff}
+.river{grid-area:5/1/6/7;background:var(--river);border-radius:8px;font-size:11px;line-height:16px;text-align:center;color:#12485B}
+.note{font-size:13px;color:var(--sub);margin:8px 0 0}
+.pick{display:block;width:100%;margin-top:16px;min-height:60px;border:0;border-radius:8px;background:var(--peach);color:#4A0C18;font-size:18px;font-weight:750;letter-spacing:-.02em}
+.pick:hover{background:#FFA0A7}
+/* 필터 */
+.tabs{display:flex;gap:20px;border-bottom:1px solid var(--line)}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:6px 0 9px;font-weight:600;color:var(--sub);margin-bottom:-1px}
+.tabs button[aria-pressed=true]{color:var(--pine);border-color:var(--pine)}
+.cats{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 12px}
+.cats button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:5px 13px;min-height:38px;font-size:15px}
+.cats button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:#fff}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.bar label{display:flex;align-items:center;gap:8px;min-height:40px}
+.bar input{width:20px;height:20px;accent-color:var(--pine)}
+.count{margin:0;color:var(--sub);font-size:15px}
+/* 목록 */
+.list{list-style:none;margin:6px 0 0;padding:0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:1fr 48px;border-bottom:1px solid var(--line)}
+.open{background:none;border:0;text-align:left;padding:15px 0;min-width:0}
+.open:hover .nm{text-decoration:underline;text-underline-offset:4px}
+.nm{font-size:19px;font-weight:750;letter-spacing:-.025em;line-height:1.3}
+.seal{display:inline-block;margin-left:7px;background:var(--peach);color:#4A0C18;font-size:12px;font-weight:650;letter-spacing:0;padding:1px 6px;border-radius:3px;vertical-align:3px}
+.mn{display:block;margin-top:2px}
+.mt{display:flex;flex-wrap:wrap;gap:0 14px;margin-top:3px;font-size:14px;color:var(--sub)}
+.on{color:#0B6B48;font-weight:650}.off{color:var(--peach-deep);font-weight:600}
+.heart{background:none;border:0;width:48px;min-height:48px;display:grid;place-items:center}
+.heart svg{width:25px;height:25px;fill:none;stroke:var(--sub);stroke-width:1.8}
+.heart[aria-pressed=true] svg{fill:var(--peach-deep);stroke:var(--peach-deep)}
+.empty{padding:36px 0;color:var(--sub)}
+.empty p{margin:0 0 8px}
+.foot{font-size:14px;color:var(--sub);margin:20px 0 40px}
+/* 상세 */
+dialog{border:0;padding:0;color:var(--ink);background:#fff;width:min(520px,100%);max-width:100%;max-height:92dvh;border-radius:14px;overflow:auto}
+dialog::backdrop{background:rgba(9,38,29,.55)}
+@media(max-width:600px){dialog{margin:auto 0 0;border-radius:16px 16px 0 0;width:100%}}
+.d{padding:22px 22px calc(22px + env(safe-area-inset-bottom))}
+.d-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.d h2{font-size:26px;font-weight:800;letter-spacing:-.035em;line-height:1.25}
+.x{border:0;background:var(--mist);border-radius:50%;width:44px;height:44px;flex:none;font-size:22px;line-height:1}
+.d-sub{margin:4px 0 0;color:var(--sub)}
+.d-note{margin:14px 0}
+.menu{list-style:none;margin:0 0 14px;padding:0}
+.menu li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px solid var(--line)}
+.menu span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+dl{margin:0;display:grid;grid-template-columns:76px 1fr;gap:7px 10px}
+dt{color:var(--sub)}dd{margin:0}
+.acts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:18px 0}
+.btn{display:grid;place-items:center;min-height:48px;border-radius:8px;border:1px solid var(--pine);background:#fff;color:var(--pine);text-decoration:none;font-weight:650;padding:6px 10px;text-align:center}
+.btn.main,.btn[aria-pressed=true]{background:var(--pine);color:#fff}
+.wide{grid-column:1/-1}
+.field{display:block;margin-top:14px;font-weight:600;font-size:15px}
+.field input,.field select,.field textarea{display:block;width:100%;margin-top:5px;border:1px solid #8FA699;border-radius:8px;padding:11px 12px;background:#fff;font-weight:400;font-size:16px}
+.src{font-size:13px;color:var(--sub);margin:16px 0 0}.src a{color:var(--pine)}
+.err{color:var(--peach-deep);margin:10px 0 0}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <h1>세종맛집</h1>
+  <div class="search"><input id="q" type="search" placeholder="가게, 메뉴, 동네 검색" aria-label="가게, 메뉴, 동네 검색"></div>
+</div></header>
+<main class="wrap">
+  <section class="side" aria-label="지역 선택">
+    <div class="side-head"><h2>어디서 먹을까요?</h2><button class="link" id="allArea" hidden>전체 지역 보기</button></div>
+    <div class="map" id="map"></div>
+    <p class="note">실제 위치를 단순하게 옮긴 지도입니다. 숫자는 가게 수예요.</p>
+    <button class="pick" id="pick">오늘 뭐 먹지? 하나 뽑기</button>
+  </section>
+  <section aria-label="맛집 목록">
+    <div class="tabs" id="tabs"></div>
+    <div class="cats" id="cats"></div>
+    <div class="bar"><label><input type="checkbox" id="now">지금 영업 중만</label><button class="link" id="add">내 맛집 추가</button></div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <ul class="list" id="list"></ul>
+    <div class="empty" id="empty" hidden></div>
+    <p class="foot">2026년 12월 23일에 웹에 공개된 정보를 모았습니다. 영업시간과 가격은 바뀔 수 있고, 공휴일과 명절 휴무는 반영되지 않습니다. 가기 전에 전화나 지도 앱으로 확인하세요.<span id="saveNote" hidden> 이 브라우저에서는 저장이 막혀 있어 창을 닫으면 찜과 메모가 사라집니다.</span></p>
+  </section>
+</main>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<script>
+// hr: [일,월,화,수,목,금,토], ''=휴무, 쉼표=브레이크타임. 확실하지 않으면 hr 없이 ht(설명)만 둠
+const wk=(sun,mon,tue,wed,thu,fri,sat)=>[sun,mon,tue,wed,thu,fri,sat], day=s=>Array(7).fill(s);
+const DC='https://www.diningcode.com/profile.php?rid=';
+const DATA=[
+{id:'sanjang',n:'산장가든',a:'연서면',c:'고기',m:[['숯불 돼지갈비']],ad:'연서면 도신고복로 1131-7',t:'044-867-3333',hr:wk('10:30-21:00',...Array(5).fill('11:00-15:00,16:00-21:00'),'10:30-21:00'),lo:'마지막 주문 20:00, 명절 휴무',d:'고복저수지 쪽에서 1995년부터 영업해 온 돼지갈비집. 구워진 갈비가 나옵니다.',g:'주차, 포장',s:DC+'RPha1i4uNCJW'},
+{id:'yongam',n:'용암골',a:'연서면',c:'고기',seal:1,m:[['원조숯불갈비'],['매운숯불갈비'],['들깨수제비']],ad:'연서면 도신고복로 613-2',t:'044-862-0600',hr:wk('11:00-20:30','11:00-15:30,16:30-20:30','','11:00-15:30,16:30-20:30','11:00-15:30,16:30-20:30','11:00-15:30,16:30-20:30','11:00-20:30'),lo:'마지막 주문 19:30',d:'고복저수지 근처에서 2대가 함께 운영하는 숯불 돼지갈비 전문점.',g:'주차, 셀프바',s:DC+'oHYYEHdaSqWO'},
+{id:'every',n:'에브리선데이 본점',a:'연서면',c:'카페·빵',m:[['쿠키'],['커피']],ad:'연서면 안산길 76',t:'044-868-2511',hr:day('10:00-21:00'),d:'고복저수지가 보이는 넓은 카페. 야외 좌석이 있고 주말에는 붐빕니다.',g:'주차, 야외 좌석',s:DC+'rc8VIEFhzA4N'},
+{id:'sinheung',n:'신흥파닭',a:'조치원읍',c:'치킨',seal:1,m:[['파닭'],['통파닭']],ad:'조치원읍 충현로 91',t:'044-865-5616',hr:wk('',...Array(6).fill('12:00-22:00')),lo:'마지막 주문 21:50',d:'1978년부터 가마솥에 닭을 튀겨 온 조치원 파닭집.',g:'포장',s:'https://ontrip.kr/travel-guides/details/3553049'},
+{id:'wangcheon',n:'왕천파닭 본점',a:'조치원읍',c:'치킨',m:[['파닭']],ad:'조치원읍 조치원6길 13-12',ht:'확인된 최신 정보가 없습니다',d:'세종전통시장 안의 파닭집. 튀긴 닭 위에 파채를 수북이 올립니다.',g:'포장',s:'https://polle.com/place/56pGZI/%EC%99%95%EC%B2%9C%ED%8C%8C%EB%8B%AD'},
+{id:'sundubu',n:'명품순두부 조치원점',a:'조치원읍',c:'한식',m:[['명품순두부'],['해물순두부'],['버섯순두부']],ad:'조치원읍 허만석로 67',ht:'지도 앱에서 확인하세요',d:'돌솥밥이 함께 나오는 순두부집. 점심에는 많이 붐빕니다.',s:'https://polle.com/place/494tC4/%EB%AA%85%ED%92%88%20%EC%88%9C%EB%91%90%EB%B6%80'},
+{id:'jangwon',n:'장원갑칼국수 세종본점',a:'조치원읍',c:'면·국밥',m:[['샤브칼국수'],['해물파전'],['조치원 복숭아 비빔만두','9,900원']],ad:'조치원읍 허만석1로 32',ht:'지도 앱에서 확인하세요',d:'샤브샤브, 칼국수, 볶음밥으로 이어지는 구성. 식사 시간에는 대기가 있어 예약이 편합니다.',g:'주차, 예약',s:'https://polle.com/place/14t0MF/%EC%9E%A5%EC%9B%90%EA%B0%91%20%EC%B9%BC%EA%B5%AD%EC%88%98'},
+{id:'forest',n:'포레스트 오늘, 숲 조치원점',a:'조치원읍',c:'아시안',m:[['왕갈비쌀국수','14,000원'],['짜조','7,000원']],ad:'조치원읍 도장말길 45',ht:'지도 앱에서 확인하세요',d:'큼직한 갈비가 올라가는 베트남 쌀국수. 양이 많은 편입니다.',g:'주차, 예약, 포장',s:'https://polle.com/place/47eRbC/%ED%8F%AC%EB%A0%88%EC%8A%A4%ED%8A%B8%20%EC%98%A4%EB%8A%98%2C%20%EC%88%B2'},
+{id:'matnadang',n:'맛나당칼국수',a:'부강면',c:'면·국밥',seal:1,m:[['칼국수'],['고기만두'],['김치만두'],['콩국수(여름)']],ad:'부강면 부강로 35',t:'044-275-4238',hr:wk('',...Array(5).fill('11:00-14:30,17:00-19:30'),'10:30-15:00'),lo:'마지막 주문 평일 19:00, 토요일 14:30',d:'1970년대부터 대를 이어 온 칼국숫집. 쑥갓을 올린 얼큰한 국물이 특징입니다.',g:'포장, 주차장 없음',s:'https://www.koreatriptips.com/dining/3554361.html'},
+{id:'bugangok',n:'부강옥 세종부강본점',a:'부강면',c:'면·국밥',m:[['명품순대국','12,000원'],['모둠수육 소','35,000원']],ad:'부강면 부강외천로 103',ht:'화요일 휴무로 알려져 있습니다. 시간은 출처마다 달라 확인이 필요해요',d:'1968년에 시작해 3대째 이어 온 순대국밥집. 주말과 점심에는 대기가 잦습니다.',g:'주차, 예약, 포장',s:'https://www.siksinhot.com/P/1067352'},
+{id:'mpjjamppong',n:'명품짬뽕',a:'부강면',c:'중식',m:[['명품짬뽕','9,000원'],['짜장면','7,000원'],['낙지짬뽕','12,000원'],['탕수육 소','15,000원']],ad:'부강면 청연로 107',ht:'11:00–20:00, 휴무일은 확인하세요',d:'진한 국물의 짬뽕집. 요일마다 바뀌는 메뉴도 있습니다.',s:DC+'32QJdTsLPSKn'},
+{id:'bokkal',n:'세종복칼국수',a:'금남면',c:'면·국밥',m:[['복어칼국수'],['조개칼국수'],['물총탕'],['왕만두']],ad:'금남면 신촌1길 3-4',t:'044-565-7477',hr:wk('',...Array(6).fill('10:30-15:30')),lo:'마지막 주문 14:30',d:'복어와 조개로 국물을 낸 칼국수. 점심에만 영업합니다.',g:'주차, 예약, 포장',s:'https://info.koreacharts.com/tour/2761463/contents.html'},
+{id:'muro',n:'피제리아무로',a:'금남면',c:'양식',m:[['마르게리따','19,000원부터'],['마르게리타 에 루꼴라','21,000원부터'],['하우스샐러드','16,000원부터']],ad:'금남면 금남구즉로 232 1층',ht:'11:00–21:30, 휴무일은 확인하세요',d:'나폴리에서 배워 온 화덕피자를 내는 집. 예약하고 가는 편이 좋습니다.',g:'주차, 예약',s:DC+'1g9BFbUUPaMt'},
+{id:'brio',n:'브리오',a:'금남면',c:'카페·빵',m:[['브런치'],['파스타']],ad:'금남면 호탄길 48-7 2층',hr:day('09:30-15:00,17:00-20:30'),d:'아기의자와 놀이 공간이 있는 브런치 카페. 2층이라 유모차는 불편할 수 있습니다.',g:'주차, 아기의자',s:DC+'pIfeTGPVZVnS'},
+{id:'chodang',n:'초당칼국수·보쌈',a:'장군면',c:'한식',m:[['보쌈'],['칼국수']],ad:'장군면 외암길 4',t:'0507-1479-4331',hr:wk('11:00-20:30','',...Array(5).fill('11:00-20:30')),lo:'마지막 주문 20:00',d:'국내산 돼지고기 보쌈과 바지락을 넣은 멸치 육수 칼국수. 자리가 넉넉해 모임에도 맞습니다.',g:'주차, 예약, 포장',s:'https://www.ktriptips.com/kor/food/2870001'},
+{id:'eomeoni',n:'어머니칼국수',a:'장군면',c:'면·국밥',m:[['칼국수'],['팥칼국수']],ad:'장군면 소미길 11 101·102호',t:'0507-1416-1454',hr:day('11:00-15:00,16:30-20:30'),d:'팥칼국수도 파는 칼국숫집. 건물 앞 주차장이 넓습니다.',g:'주차, 예약',s:DC+'GgiXd41DXuTw'},
+{id:'leehan',n:'이한빵집',a:'고운동',c:'카페·빵',m:[['깜빠뉴 등 식사빵']],ad:'마음로 272-3 고운에듀프라자 102호',t:'044-866-1391',ht:'평일 9시, 토요일 7시 30분~8시에 열고 빵이 떨어지면 닫습니다',d:'속재료가 꽉 찬 빵으로 알려진 동네 빵집. 늦게 가면 남은 빵이 적습니다.',g:'포장, 전화 예약',s:'https://www.instagram.com/leehanbakery/'},
+{id:'dada',n:'다다카츠',a:'고운동',c:'일식',m:[['일식 돈까스']],ad:'마음로 67 상가1동 204호',t:'0507-1343-3787',ht:'전화로 확인하세요',d:'두툼한 고기를 생와사비, 소금과 함께 내는 돈까스집.',g:'셀프바, 아기의자',s:DC+'Ea3qnPYzK7jT'},
+{id:'sichuan',n:'쓰촨 세종점',a:'아름동',c:'중식',m:[['삼선짬뽕','12,000원'],['짜장면','7,000원'],['등심탕수육 미니','15,000원'],['볶음밥','8,000원']],ad:'바른7길 45',t:'044-863-5982',ht:'월요일 휴무로 표시되어 있습니다. 시간은 전화로 확인하세요',d:'해물이 넉넉한 삼선짬뽕과 매콤한 사천탕수육을 많이 찾습니다.',g:'주차',s:DC+'XXIbppgFuD9d'},
+{id:'honzen',n:'혼젠',a:'아름동',c:'일식',m:[['일본 가정식'],['연어장'],['새우튀김덮밥']],ad:'보듬3로 160 205호',t:'044-867-1234',hr:wk('11:00-15:00,17:00-21:30','',...Array(5).fill('11:00-15:00,17:00-21:30')),lo:'마지막 주문 21:00',d:'개별 룸이 있는 일본 가정식 식당.',g:'주차, 예약, 포장',s:DC+'gN9TiSVVlvw0'},
+{id:'yang',n:'화로양갈비 세종도담점',a:'도담동',c:'고기',m:[['베스트세트 2인','62,000원'],['양갈비'],['양등심']],ad:'보듬3로 8-15 1층 106호',ht:'지도 앱에서 확인하세요',d:'직원이 구워 주는 양갈비집. 쯔란과 와사비를 곁들입니다.',s:'https://www.siksinhot.com/theme/magazine/12310'},
+{id:'jeon',n:'나성전집 도담점',a:'도담동',c:'한식',m:[['모듬전','32,000원'],['육전','29,000원']],ad:'보듬3로 8-27 1층 105호',ht:'16:00–23:30, 일요일은 확인하세요',d:'아홉 가지 전을 담은 모듬전이 대표 메뉴. 막걸리 한잔하기 좋습니다.',s:DC+'k1ynIwXtSoeS'},
+{id:'ppasta',n:'더빠스타스',a:'종촌동',c:'양식',seal:1,m:[['파스타'],['화덕피자']],ad:'달빛로 43 1층 101호',ht:'지도 앱에서 확인하세요',d:'지역 농산물을 쓰는 이탈리안 식당. 종촌동에서 시작해 해밀동과 어진동으로 넓혔습니다.',g:'주차',s:'https://sejongzine.com/4019'},
+{id:'ginza',n:'긴자 세종',a:'어진동',c:'일식',m:[['코스 요리'],['프리미엄초밥']],ad:'다솜로 50 센텀뷰상가 B동',t:'044-868-5206',hr:day('11:30-22:00'),d:'가족 식사나 모임에 맞는 일식당. 주말에는 단품 주문이 제한될 수 있습니다.',g:'주차, 룸',s:DC+'2qf3NfQECAEk'},
+{id:'subarashi',n:'스바라시라멘',a:'어진동',c:'일식',m:[['돈코츠라멘']],ad:'도움8로 91 세종마치 2층 207호',t:'0507-1479-3378',ht:'토요일 휴무. 시간은 전화로 확인하세요',d:'정부청사 근처의 라멘집.',s:DC+'HhBnX5hVbIVB'},
+{id:'lilla',n:'릴라밥집',a:'어진동',c:'일식',m:[['돈까스']],ad:'도움8로 81 세종일번가 1층 104호',t:'070-4400-6948',hr:wk('11:00-19:00',...Array(5).fill('11:00-15:00,17:00-20:30'),'11:00-19:00'),d:'청사 직장인들이 점심에 많이 가는 돈까스집. 앞에 공원이 있습니다.',g:'주차, 테라스',s:DC+'kxBeUrTM6z8p'},
+{id:'ramttattae',n:'람때때',a:'어진동',c:'아시안',m:[['랭쌥'],['태국식 쌀국수'],['팟타이']],ad:'도움8로 91',ht:'재료가 떨어지면 일찍 닫습니다. 예약하고 가세요',d:'열 자리 남짓한 태국 음식점. 매운 메뉴가 많아 주문할 때 맵기를 물어보세요.',g:'주차, 예약, 포장',s:'https://polle.com/place/4DgPHO/%EB%9E%8C%EB%95%8C%EB%95%8C'},
+{id:'koi',n:'코이라멘 새롬점',a:'새롬동',c:'일식',m:[['일본 라멘']],ad:'새롬로 26 B158호',t:'070-7576-0671',ht:'전화로 확인하세요',d:'마늘을 넣어 입맛대로 맞춰 먹는 라멘. 바 자리가 있어 혼밥하기 편합니다.',g:'주차, 셀프바',s:DC+'AS5UCaA45SHk'},
+{id:'sejongsundae',n:'세종순대',a:'한솔동',c:'면·국밥',m:[['순대국밥','9,000원'],['돼지국밥','9,000원'],['모듬순대 소','13,000원'],['순대전골 소','30,000원']],ad:'노을3로 25 세종프라자',ht:'08:00–22:00, 휴무일은 확인하세요',d:'브레이크타임 없이 아침부터 여는 순대국밥집.',g:'주차',s:'https://sgeng2325.tistory.com/414'},
+{id:'dodam',n:'도담짬뽕집',a:'나성동',c:'중식',m:[['도담짬뽕','11,000원'],['짜장','8,000원'],['탕수육','17,000원'],['군만두','8,000원']],ad:'나성북로 47 상가동 2층 B218',hr:wk('10:30-20:00','',...Array(5).fill('10:30-20:00')),d:'이름은 도담이지만 나성동에 있습니다. 조개를 넣은 짬뽕이 대표 메뉴예요.',s:DC+'Nb4kA0hlfhpz'},
+{id:'bobae',n:'보배반점 세종나성점',a:'나성동',c:'중식',m:[['보배짬뽕','10,000원'],['소고기짬뽕','13,000원'],['크림짬뽕','14,000원']],ad:'나성북1로 12 메가타워2 203·204호',t:'0507-1438-3778',hr:wk('11:00-22:00',...Array(6).fill('11:00-24:00')),d:'불맛 나는 짬뽕을 여러 종류로 파는 중식당. 밤늦게까지 엽니다.',g:'주차, 포장',s:DC+'TslJV6vPMmcm'},
+{id:'haegayeon',n:'해가연 쭈꾸미',a:'나성동',c:'한식',m:[['직화 쭈꾸미 세트']],ad:'나성로 96 4층 412·413호',ht:'11:00–21:00, 주 1회 휴무 요일은 확인하세요',d:'불향 나는 쭈꾸미에 고르곤졸라 피자와 묵사발이 함께 나옵니다. 맵기를 고를 수 있어요.',s:'https://www.wikifoodie.co.kr/news/articleView.html?idxno=7836'},
+{id:'brick',n:'벽돌곱창 나성점',a:'나성동',c:'고기',m:[['곱창'],['대창'],['염통구이']],ad:'한누리대로 288 1층 117호',ht:'16:00–새벽 1:00, 휴무일은 확인하세요',d:'익혀서 내주기 때문에 오래 굽지 않고 먹을 수 있는 곱창집.',s:'https://www.wikifoodie.co.kr/news/articleView.html?idxno=7836'},
+{id:'bien',n:'비엔',a:'나성동',c:'양식',m:[['뽈뽀 바질 크림파스타'],['수비드 스테이크']],ad:'국세청로 45 상가동 1층 B135호',ht:'지도 앱에서 확인하세요',d:'나무 느낌의 차분한 양식당. 수비드로 익힌 스테이크를 냅니다.',s:'https://mom-mom.net/travel/places/6a94db6f1052b5379511d8ca'},
+{id:'yunga',n:'윤가네들깨수제비&보쌈',a:'대평동',c:'한식',seal:1,m:[['들깨수제비'],['보쌈']],ad:'대평로 87 태양빌딩 204·205호',ht:'지도 앱에서 확인하세요',d:'연서면에서 20년 가까이 장사하다 2024년 대평동으로 옮긴 2대 운영 식당.',s:'https://sejongzine.com/4019'},
+{id:'giallo',n:'피제리아 지알로',a:'보람동',c:'양식',m:[['화덕피자'],['머쉬룸 리조또'],['파스타']],ad:'시청대로 137',ht:'지도 앱에서 확인하세요',d:'도우가 좋기로 이름난 화덕피자집. 손님이 많아 예약을 권합니다.',g:'주차, 예약, 포장',s:'https://polle.com/place/3RPAnw/%ED%94%BC%EC%A0%9C%EB%A6%AC%EC%95%84%20%EC%A7%80%EC%95%8C%EB%A1%9C'}
+];
+const AREAS={'연서면':'1/1/2/4','조치원읍':'1/4/2/7','장군면':'2/1/5/2','고운동':'2/2/3/3','아름동':'2/3/3/4','도담동':'2/4/3/6','부강면':'2/6/5/7','새롬동':'3/2/4/3','종촌동':'3/3/4/4','어진동':'3/4/4/6','한솔동':'4/2/5/3','나성동':'4/3/5/6','대평동':'6/1/7/4','보람동':'6/4/7/7','금남면':'7/1/8/7'};
+const CATS=['한식','면·국밥','고기','치킨','중식','일식','양식','아시안','카페·빵'];
+const $=i=>document.getElementById(i), KEY='sejong-matjip-v1';
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S={fav:[],been:[],memo:{},mine:[]};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){$('saveNote').hidden=false}};
+let F={q:'',a:'',c:'',tab:'all',now:false},lastPick='';
+const all=()=>[...S.mine,...DATA], get=id=>all().find(p=>p.id===id);
+const min=t=>{const[a,b]=t.split(':');return a*60+ +b};
+const spans=s=>s?s.split(',').map(x=>x.split('-').map(min)):[];
+function kst(){const d=new Date(Date.now()+9*36e5);return{d:d.getUTCDay(),m:d.getUTCHours()*60+d.getUTCMinutes()}}
+function status(p){
+  if(!p.hr)return null;const k=kst(),r=spans(p.hr[k.d]),f=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+  if(!r.length)return{on:false,t:'오늘 휴무'};
+  for(const[i,[a,b]]of r.entries()){
+    if(k.m<a)return{on:false,t:(i?'브레이크타임, ':'영업 전, ')+f(a)+'에 열어요'};
+    if(k.m<b)return{on:true,t:'영업 중, '+f(b)+(i<r.length-1?'부터 브레이크타임':'까지')};
+  }
+  return{on:false,t:'오늘 영업 끝'};
+}
+function hoursHtml(p){
+  if(!p.hr)return esc(p.ht||'등록된 시간이 없습니다');
+  const N=['일','월','화','수','목','금','토'],g=[];
+  [1,2,3,4,5,6,0].forEach(i=>{const v=p.hr[i],l=g[g.length-1];l&&l.v===v?l.d.push(N[i]):g.push({v,d:[N[i]]})});
+  return g.map(x=>{const n=x.d.length===7?'매일':x.d.length>1?x.d[0]+'~'+x.d[x.d.length-1]:x.d[0];return n+' '+(x.v?x.v.replace(/-/g,'–').replace(',',', '):'휴무')}).join('<br>')+(p.lo?'<br>'+esc(p.lo):'');
+}
+function match(p,skipArea){
+  if(F.tab==='fav'&&!S.fav.includes(p.id))return false;
+  if(F.tab==='been'&&!S.been.includes(p.id))return false;
+  if(F.c&&p.c!==F.c)return false;
+  if(!skipArea&&F.a&&p.a!==F.a)return false;
+  if(F.now){const s=status(p);if(!s||!s.on)return false}
+  if(F.q){const h=[p.n,p.a,p.c,p.ad,p.d,p.g,...p.m.map(x=>x[0])].join(' ').toLowerCase();if(!F.q.toLowerCase().split(/\s+/).every(w=>h.includes(w)))return false}
+  return true;
+}
+const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15.4 3.5 9.2A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 8.500 2.600C20.500 15.400 12 20.500 12 20.500Z"/></svg>';
+const stat=p=>{const s=status(p);return s?`<span class="${s.on?'on':'off'}">${s.t}</span>`:''};
+function render(){
+  const base=all().filter(p=>match(p,true)),L=base.filter(p=>!F.a||p.a===F.a);
+  $('map').innerHTML=Object.entries(AREAS).map(([a,g])=>`<button data-a="${a}" class="${/동$/.test(a)?'city':''}" style="grid-area:${g}" aria-pressed="${F.a===a}">${a}<b>${base.filter(p=>p.a===a).length}</b></button>`).join('')+'<div class="river">금강</div>';
+  $('allArea').hidden=!F.a;
+  $('tabs').innerHTML=[['all','전체'],['fav','찜 '+S.fav.length],['been','다녀온 곳 '+S.been.length]].map(([k,t])=>`<button data-tab="${k}" aria-pressed="${F.tab===k}">${t}</button>`).join('');
+  $('cats').innerHTML=['',...CATS].map(c=>`<button data-c="${c}" aria-pressed="${F.c===c}">${c||'모든 음식'}</button>`).join('');
+  $('count').textContent=(F.a?F.a+' ':'')+L.length+'곳'+(F.now?', 영업시간이 확인된 가게만 표시':'');
+  $('list').innerHTML=L.map(p=>`<li class="row"><button class="open" data-open="${esc(p.id)}"><span class="nm">${esc(p.n)}</span>${p.seal?'<span class="seal">뿌리깊은 가게</span>':''}<span class="mn">${esc(p.m.slice(0,2).map(x=>x.join(' ')).join(', '))}</span><span class="mt"><span>${esc(p.a)}</span><span>${esc(p.c)}</span>${stat(p)}</span></button><button class="heart" data-fav="${esc(p.id)}" aria-pressed="${S.fav.includes(p.id)}" aria-label="${esc(p.n)} 찜">${HEART}</button></li>`).join('');
+  $('list').hidden=!L.length;$('empty').hidden=!!L.length;$('pick').disabled=false;
+  if(!L.length){
+    const none=F.tab==='fav'&&!S.fav.length?'아직 찜한 곳이 없습니다. 목록에서 하트를 눌러 담아 보세요.':F.tab==='been'&&!S.been.length?'아직 다녀온 곳이 없습니다. 가게 화면에서 "다녀왔어요"를 누르면 여기에 모입니다.':'조건에 맞는 가게가 없습니다.';
+    $('empty').innerHTML=`<p>${none}</p><button class="link" data-reset>조건 모두 지우기</button>`;
+  }
+}
+function toggle(k,id){S[k]=S[k].includes(id)?S[k].filter(x=>x!==id):[...S[k],id];save();render()}
+function show(id,picked){
+  const p=get(id);if(!p)return;const q=encodeURIComponent('세종 '+p.n),mine=S.mine.includes(p);
+  $('dlg').innerHTML=`<div class="d"><div class="d-head"><div><h2 id="dt">${esc(p.n)}</h2><p class="d-sub">${esc(p.a)} ${esc(p.c)}${p.seal?' <span class="seal">뿌리깊은 가게</span>':''}</p></div><button class="x" data-close aria-label="닫기">×</button></div>
+  ${p.d?`<p class="d-note">${esc(p.d)}</p>`:'<br>'}
+  <ul class="menu">${p.m.map(([a,b])=>`<li><span>${esc(a)}</span><span>${esc(b||'')}</span></li>`).join('')}</ul>
+  <dl><dt>영업시간</dt><dd>${stat(p)}${p.hr?'<br>':''}${hoursHtml(p)}</dd><dt>주소</dt><dd>${esc(p.ad||p.a)}</dd>${p.t?`<dt>전화</dt><dd>${esc(p.t)}</dd>`:''}${p.g?`<dt>편의</dt><dd>${esc(p.g)}</dd>`:''}</dl>
+  <div class="acts">${picked?'<button class="btn wide" data-again>다시 뽑기</button>':''}
+  <a class="btn main" target="_blank" rel="noopener" href="https://map.naver.com/p/search/${q}">네이버 지도</a><a class="btn main" target="_blank" rel="noopener" href="https://map.kakao.com/?q=${q}">카카오맵</a>
+  ${p.t?`<a class="btn wide" href="tel:${esc(p.t.replace(/[^0-9+]/g,''))}">전화 걸기</a>`:''}
+  <button class="btn" data-dt="fav" aria-pressed="${S.fav.includes(id)}">${S.fav.includes(id)?'찜한 곳':'찜하기'}</button><button class="btn" data-dt="been" aria-pressed="${S.been.includes(id)}">다녀왔어요</button></div>
+  <label class="field">내 메모<textarea id="memo" rows="2" placeholder="맛있었던 메뉴, 같이 간 사람">${esc(S.memo[id])}</textarea></label>
+  ${mine?'<p class="src">직접 추가한 가게입니다. <button class="link" data-del>목록에서 삭제</button></p>':`<p class="src"><a href="${esc(p.s)}" target="_blank" rel="noopener">정보 출처 보기</a></p>`}</div>`;
+  const D=$('dlg');D.dataset.id=id;D.dataset.picked=picked?1:'';if(!D.open)D.showModal();D.scrollTop=0;
+}
+function pick(){
+  let L=all().filter(p=>match(p));if(!L.length){$('empty').scrollIntoView({block:'center'});return}
+  if(L.length>1)L=L.filter(p=>p.id!==lastPick);
+  const p=L[Math.floor(Math.random()*L.length)];lastPick=p.id;show(p.id,true);
+}
+function form(){
+  const o=a=>a.map(x=>`<option>${x}</option>`).join('');
+  $('dlg').innerHTML=`<form class="d" id="form" novalidate><div class="d-head"><h2 id="dt">내 맛집 추가</h2><button type="button" class="x" data-close aria-label="닫기">×</button></div>
+  <label class="field">가게 이름<input name="n" maxlength="40"></label><label class="field">지역<select name="a">${o(Object.keys(AREAS))}</select></label><label class="field">음식 종류<select name="c">${o(CATS)}</select></label>
+  <label class="field">대표 메뉴<input name="m" maxlength="60"></label><label class="field">주소 (선택)<input name="ad" maxlength="80"></label><label class="field">전화번호 (선택)<input name="t" type="tel" maxlength="20"></label><label class="field">한 줄 소개 (선택)<input name="d" maxlength="120"></label>
+  <p class="err" id="err" role="alert" hidden></p><div class="acts"><button class="btn main wide">추가하기</button></div></form>`;
+  $('dlg').dataset.id='';if(!$('dlg').open)$('dlg').showModal();
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');
+  if(e.target===$('dlg'))return $('dlg').close();
+  if(!b)return;const d=b.dataset,id=$('dlg').dataset.id;
+  const refocus=s=>{const x=document.querySelector(s);x&&x.focus({preventScroll:true})};
+  if('a'in d){F.a=F.a===d.a?'':d.a;render();refocus(`[data-a="${d.a}"]`)}
+  else if('c'in d){F.c=d.c;render();refocus(`[data-c="${d.c}"]`)}
+  else if('tab'in d){F.tab=d.tab;render();refocus(`[data-tab="${d.tab}"]`)}
+  else if('open'in d)show(d.open);
+  else if('fav'in d){toggle('fav',d.fav);refocus(`[data-fav="${d.fav}"]`)}
+  else if('dt'in d){const top=$('dlg').scrollTop;toggle(d.dt,id);show(id,$('dlg').dataset.picked);$('dlg').scrollTop=top;refocus(`[data-dt="${d.dt}"]`)}
+  else if('again'in d||b.id==='pick')pick();
+  else if('close'in d)$('dlg').close();
+  else if('reset'in d){F={q:'',a:'',c:'',tab:'all',now:false};$('q').value='';$('now').checked=false;render()}
+  else if('del'in d){if(confirm('이 가게를 삭제할까요? 메모도 함께 지워집니다.')){S.mine=S.mine.filter(p=>p.id!==id);S.fav=S.fav.filter(x=>x!==id);S.been=S.been.filter(x=>x!==id);delete S.memo[id];save();render();$('dlg').close()}}
+  else if(b.id==='allArea'){F.a='';render()}
+  else if(b.id==='add')form();
+});
+$('q').addEventListener('input',e=>{F.q=e.target.value.trim();render()});
+$('now').addEventListener('change',e=>{F.now=e.target.checked;render()});
+$('dlg').addEventListener('input',e=>{if(e.target.id==='memo'){const id=$('dlg').dataset.id;if(e.target.value)S.memo[id]=e.target.value;else delete S.memo[id];save()}});
+$('dlg').addEventListener('submit',e=>{
+  e.preventDefault();const v=Object.fromEntries(new FormData(e.target)),er=$('err');for(const k in v)v[k]=v[k].trim();
+  if(!v.n||!v.m){er.textContent=!v.n?'가게 이름을 적어 주세요.':'대표 메뉴를 적어 주세요.';er.hidden=false;e.target.elements[v.n?'m':'n'].focus();return}
+  const p={id:'my'+Date.now(),n:v.n,a:v.a,c:v.c,m:[[v.m]],ad:v.ad,t:v.t,d:v.d};
+  S.mine.unshift(p);save();F={q:'',a:'',c:'',tab:'all',now:false};$('q').value='';$('now').checked=false;render();show(p.id);
+});
+render();setInterval(()=>{if(!$('dlg').open&&!document.activeElement.closest('#list,#map,#cats,#tabs'))render()},60000);
+</script>
+</body>
+</html>
